@@ -1,0 +1,27 @@
+{
+  "name": "permission-surface",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static permission-surface scanner for agent artifacts",
+  "type": "module",
+  "files": [
+    "README.md",
+    "SKILL.md",
+    "CHANGELOG.md",
+    "ATTRIBUTION.md",
+    "LICENSE",
+    "src/",
+    "schemas/",
+    "fixtures/",
+    "examples/",
+    "tests/"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/scan.mjs fixtures/benign-skill && node src/scan.mjs fixtures/risky-skill"
+  },
+  "license": "CC0-1.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

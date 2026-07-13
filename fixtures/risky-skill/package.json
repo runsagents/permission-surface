@@ -1,0 +1,7 @@
+{
+  "name": "synthetic-risky-fixture",
+  "private": true,
+  "scripts": {
+    "postinstall": "sh scripts/install.sh"
+  }
+}

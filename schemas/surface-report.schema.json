@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/runsagents/permission-surface/blob/main/schemas/surface-report.schema.json",
+  "title": "permission-surface report",
+  "description": "Machine-readable output from permission-surface v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scanner",
+    "target",
+    "disclaimer",
+    "summary",
+    "capabilities",
+    "findings"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "scanner": { "const": "permission-surface" },
+    "target": { "type": "string", "minLength": 1 },
+    "disclaimer": { "type": "string", "minLength": 1 },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk",
+        "findings",
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "properties": {
+        "risk": { "enum": ["quiet", "low", "review", "high"] },
+        "findings": { "type": "integer", "minimum": 0 },
+        "info": { "type": "integer", "minimum": 0 },
+        "low": { "type": "integer", "minimum": 0 },
+        "medium": { "type": "integer", "minimum": 0 },
+        "high": { "type": "integer", "minimum": 0 },
+        "critical": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declared", "observed", "undeclared"],
+      "properties": {
+        "declared": { "$ref": "#/$defs/capabilityList" },
+        "observed": { "$ref": "#/$defs/capabilityList" },
+        "undeclared": { "$ref": "#/$defs/capabilityList" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "capabilityList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "category",
+        "severity",
+        "title",
+        "file",
+        "line",
+        "evidence",
+        "detail"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^PS[0-9]{3,}$" },
+        "category": {
+          "enum": [
+            "executable-files",
+            "install-hooks",
+            "network-endpoints",
+            "shell-execution",
+            "writes-outside-repo",
+            "secret-patterns",
+            "mutable-ref-fetches",
+            "declared-capabilities"
+          ]
+        },
+        "severity": {
+          "enum": ["info", "low", "medium", "high", "critical"]
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "file": { "type": "string", "minLength": 1 },
+        "line": { "type": "integer", "minimum": 1 },
+        "evidence": { "type": "string" },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
