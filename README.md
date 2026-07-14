@@ -129,3 +129,7 @@ Created by [Shakhzod](https://github.com/runsagents) for
 your agent installs it. Released under
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 See [`ATTRIBUTION.md`](ATTRIBUTION.md) for source and fixture notes.
+
+## Terminology & prior art
+This pattern is known in the field as [software supply chain risk management](https://www.nist.gov/publications/cybersecurity-supply-chain-risk-management-practices-systems-and-organizations), related to [SBOM-based component transparency](https://www.cisa.gov/sbom).
+This implementation adds a static, pre-install inventory of the capabilities an agent skill can request.
