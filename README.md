@@ -3,6 +3,22 @@
 
 # permission-surface
 
+| | |
+|---|---|
+| **Problem** | A one-line install can hide lifecycle hooks mutable downloads and writes outside the repository |
+| **Theory** | [Software supply chain risk management](https://www.nist.gov/publications/cybersecurity-supply-chain-risk-management-practices-systems-and-organizations) evaluates component exposure before adoption |
+| **This tool** | A non-executing static scan inventories capability and permission signals before installation |
+
+```mermaid
+flowchart LR
+  A[Unpacked artifact] --> B[Static scan without execution]
+  B --> C[Eight signal categories]
+  C --> D[Declared versus observed]
+  D --> E[Surface report]
+  E --> F[Human install decision]
+```
+
+
 ## The failure this is built for
 
 An agent finds an innocent-looking skill. Its `SKILL.md` is polished, its
